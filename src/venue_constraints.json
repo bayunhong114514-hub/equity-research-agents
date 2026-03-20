@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "generated": "2026-10-29",
+  "routing_rule": "券商A 有证券 → broker_a；否则 → broker_b",
+  "symbols": {
+    "TSM": {
+      "kind": "stock",
+      "ticker": "TSM",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "TSM",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "NVDA": {
+      "kind": "stock",
+      "ticker": "NVDA",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "NVDA",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "50"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "AAPL": {
+      "kind": "stock",
+      "ticker": "AAPL",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "AAPL",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "25"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "MSFT": {
+      "kind": "stock",
+      "ticker": "MSFT",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "MSFT",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "GOOGL": {
+      "kind": "stock",
+      "ticker": "GOOGL",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "GOOGL",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "50"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "AMZN": {
+      "kind": "stock",
+      "ticker": "AMZN",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "AMZN",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "META": {
+      "kind": "stock",
+      "ticker": "META",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "META",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "AVGO": {
+      "kind": "stock",
+      "ticker": "AVGO",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "AVGO",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "TSLA": {
+      "kind": "stock",
+      "ticker": "TSLA",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "TSLA",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "25"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "LLY": {
+      "kind": "stock",
+      "ticker": "LLY",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "LLY",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "NVO": {
+      "kind": "stock",
+      "ticker": "NVO",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "NVO",
+        "minSz": 0.1,
+        "ctVal": 1.0,
+        "lotSz": 0.1,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "MU": {
+      "kind": "stock",
+      "ticker": "MU",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "MU",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "50"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "WMT": {
+      "kind": "stock",
+      "ticker": "WMT",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "WMT",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "10"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "JPM": {
+      "kind": "stock",
+      "ticker": "JPM",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "JPM",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "AMD": {
+      "kind": "stock",
+      "ticker": "AMD",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "AMD",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "25"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "V": {
+      "kind": "stock",
+      "ticker": "V",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "V",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "XOM": {
+      "kind": "stock",
+      "ticker": "XOM",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "XOM",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "10"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "ABBV": {
+      "kind": "stock",
+      "ticker": "ABBV",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "ABBV",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "INTC": {
+      "kind": "stock",
+      "ticker": "INTC",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "INTC",
+        "minSz": 0.1,
+        "ctVal": 1.0,
+        "lotSz": 0.1,
+        "ctType": "cash",
+        "lever": "25"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    },
+    "PLTR": {
+      "kind": "stock",
+      "ticker": "PLTR",
+      "venue": "broker_a",
+      "broker_a": {
+        "instId": "PLTR",
+        "minSz": 0.01,
+        "ctVal": 1.0,
+        "lotSz": 0.01,
+        "ctType": "cash",
+        "lever": "20"
+      },
+      "broker_b": {
+        "minNotional": 5.0,
+        "minQty": 0.01,
+        "stepSize": 0.01
+      }
+    }
+  }
+}

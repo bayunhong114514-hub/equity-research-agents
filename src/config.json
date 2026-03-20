@@ -1,0 +1,101 @@
+{
+  "schedule_note": "4h 因子桶闭合（北京 00/04/08/12/16/20 点）后 1 分钟触发；辩论并发执行压缩入场延迟（快照→下单 ~2 分钟）",
+  "universe_file": "universe_manifest.json",
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model_light": "deepseek-chat",
+    "model_agent": "deepseek-chat",
+    "model_decision": "deepseek-reasoner",
+    "light_max_tokens": 700,
+    "agent_max_tokens": 1200,
+    "decision_max_tokens": 2500,
+    "timeout_s": 60
+  },
+  "screener": {
+    "price_change_abs_pct": 4.0,
+    "vol_z_threshold": 2.5,
+    "earnings_within_days": 3,
+    "max_candidates": 10,
+    "candidate_rank_note": "候选按旗标数降序 → |4h涨跌| 降序；截断至 max_candidates",
+    "margin_rank_change_abs": 20,
+    "dividend_abs_threshold": 0.0005,
+    "dividend_flip_windows": 3
+  },
+  "debate": {
+    "note": "辩论轮数 v2（2026-11-01 对称化）：多头开题 → 空头攻击 → 多头答辩；新闻强制两面解读。治 BUY 置信度系统性低于 SELL 的结构偏置（5 天 295 决策：BUY max 0.58 从未过 0.6，SELL 73% 过）",
+    "max_debate_rounds": 1,
+    "symmetric_rebuttal": true,
+    "max_workers": 5
+  },
+  "risk": {
+    "note": "LLM 输出的止损/仓位只是文本建议，不执行；硬风控在执行层（若上阶段二）复用 05 固定止损 25% 规格",
+    "stop_loss_reference_pct": 25.0
+  },
+  "execution": {
+    "enabled": true,
+    "note": "纸面撮合（本地模拟，参考行情快照）；每笔名义 20 元本金；切实盘只换 broker 不改决策/记账",
+    "confidence_gate": 0.6,
+    "notional_per_trade": 100.0,
+    "leverage": 10,
+    "margin_per_trade": 10.0,
+    "max_positions": 25,
+    "liq_pnl_ratio": 0.9,
+    "default_tp_pct": 6.0,
+    "default_sl_pct": 3.0,
+    "tp_sl_note": "止盈止损按 LLM 决策执行（用户 2026-10-27 拍板）；LLM 缺省用此默认值并在日志标注来源；SL×杠杆越过强平线则拒绝开仓",
+    "init_equity": 1000.0
+  },
+  "live": {
+    "enabled": true,
+    "note": "微型实盘（2026-10-30 启动；10-31 仓位上限 10→25）：每笔名义 20u（保证金 2u×10x）；总敞口 ≤500u（25 仓满，随仓位数同步放大）；日亏熔断 30u。双轨：paper 两账本继续跑对照",
+    "leverage": 10,
+    "target_notional_u": 20.0,
+    "max_notional_per_trade_u": 20.0,
+    "max_total_notional_u": 500.0,
+    "daily_loss_limit_u": 30.0,
+    "default_tp_pct": 6.0,
+    "default_sl_pct": 3.0,
+    "tg_enabled": true,
+    "tg_note": "通知频道只发 OPEN/CLOSE（周期进程）+ 止盈止损触发（监控进程）；凭据从环境变量读取，不入库",
+    "unexpected_ignore": [],
+    "unexpected_note": "不在冻结宇宙的手动仓自动静默（manual 标记）；宇宙内标的若也手动交易，把 base 名加进 unexpected_ignore 豁免推送",
+    "funds": {
+      "enabled": true,
+      "floor_u": 60.0,
+      "min_move_u": 5.0,
+      "earn": true,
+      "note": "资金归集（2026-11-11）：每班周期末判断交易账户可用余额，多余部分划入现金管理账户；失败仅记录日志、下班自愈。需 API key 具备资金划转权限；建议绑定 IP 白名单"
+    }
+  },
+  "altdata": {
+    "enabled": true,
+    "note": "另类数据（2026-10-31 起）：机构持仓变化 + 宏观三件套 + 个股日线锚（Yahoo 直连）+ 大单脉冲（自托管采集器）；先进库再进 prompt；只喂异常字段",
+    "oi_chg_4h_abs_pct": 8.0,
+    "oi_chg_24h_abs_pct": 15.0,
+    "macro_nasdaq_move_abs_pct": 2.0,
+    "macro_vix_level": 25.0,
+    "gap_abs_pct": 2.0,
+    "stock_chg_abs_pct": 3.0,
+    "stock_vol_gate_z": 1.0,
+    "liq_symbol_value_m": 2.0,
+    "liq_global_value_m": 20.0
+  },
+  "shadow": {
+    "enabled": true,
+    "note": "影子账本：同一套决策、05 规格等价翻译（固定止损=25%保证金÷杠杆=价格2.5%、无止盈、持有到 SELL 决策）。与主账本（LLM TP/SL）30 天净值对照，回答「LLM 的止盈止损比固定止损好吗」"
+  },
+  "scaled": {
+    "enabled": true,
+    "note": "B 臂分段入场（2026-11-09，纯模拟盘）：同一套决策，LLM 决策 entry_range_pct 定区间单边宽度（硬边界 0.2~3.0，缺省 1.0）；等分 max 段=min(10, 名义额÷所最低名义额)；BUY 自决策价向下/SELL 向上等差限价，第 0 段钉决策价即时成交；TP/SL 绝对价位锚定决策价、全段共用；未成交段 TTL 强撤；与 A 臂（市价全仓）双轨对照，LLM 无法回测 → 前向日志即其回测数据",
+    "max_segments": 10,
+    "ttl_minutes": 240,
+    "default_range_pct": 1.0,
+    "min_range_pct": 0.2,
+    "max_range_pct": 3.0
+  },
+  "notify": {
+    "push_per_cycle_with_candidates": true,
+    "daily_digest_cycle_hour_bj": 20,
+    "silent_when_no_candidates": true
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "strategy": "equity_research_agents",
+  "frozen_at_bj": "2026-10-27",
+  "frozen_by": "user",
+  "rule": {
+    "size": "固定 20 只：美股大盘股（按市值排名）",
+    "policy": "永久冻结。不新增、不替换；若某标的退市则该标的停用（留档不补位）",
+    "review": "无定期评审（用户明示永久冻结）。仅退市类被动变更",
+    "lookahead_note": "本名单为 2026-10-27 前向策略宇宙，不可用于历史回测的宇宙构造（幸存者偏差）"
+  },
+  "stocks": [
+    {
+      "rank": 1,
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor",
+      "finnhub_mcap_usd_m": 61848.7,
+      "mcap_note": "Finnhub 字段异常，名次不影响入选",
+      "broker_b": "TSM"
+    },
+    {
+      "rank": 2,
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "finnhub_mcap_usd_m": 5205600.0,
+      "broker_b": "NVDA"
+    },
+    {
+      "rank": 3,
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "finnhub_mcap_usd_m": 5019100.0,
+      "broker_b": "AAPL"
+    },
+    {
+      "rank": 4,
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "finnhub_mcap_usd_m": 3955300.0,
+      "broker_b": "MSFT"
+    },
+    {
+      "rank": 5,
+      "symbol": "GOOGL",
+      "name": "Alphabet",
+      "finnhub_mcap_usd_m": 3874500.0,
+      "broker_b": "GOOGL"
+    },
+    {
+      "rank": 6,
+      "symbol": "AMZN",
+      "name": "Amazon.com",
+      "finnhub_mcap_usd_m": 2686800.0,
+      "broker_b": "AMZN"
+    },
+    {
+      "rank": 7,
+      "symbol": "META",
+      "name": "Meta Platforms",
+      "finnhub_mcap_usd_m": 1611900.0,
+      "broker_b": "META"
+    },
+    {
+      "rank": 8,
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "finnhub_mcap_usd_m": 1571300.0,
+      "broker_b": "AVGO"
+    },
+    {
+      "rank": 9,
+      "symbol": "TSLA",
+      "name": "Tesla",
+      "finnhub_mcap_usd_m": 1548000.0,
+      "broker_b": "TSLA"
+    },
+    {
+      "rank": 10,
+      "symbol": "LLY",
+      "name": "Eli Lilly",
+      "finnhub_mcap_usd_m": 1204100.0,
+      "broker_b": "LLY"
+    },
+    {
+      "rank": 11,
+      "symbol": "NVO",
+      "name": "Novo Nordisk",
+      "finnhub_mcap_usd_m": 1153200.0,
+      "broker_b": "NVO"
+    },
+    {
+      "rank": 12,
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "finnhub_mcap_usd_m": 1022500.0,
+      "broker_b": "MU"
+    },
+    {
+      "rank": 13,
+      "symbol": "WMT",
+      "name": "Walmart",
+      "finnhub_mcap_usd_m": 951200.0,
+      "broker_b": "WMT"
+    },
+    {
+      "rank": 14,
+      "symbol": "JPM",
+      "name": "JPMorgan Chase",
+      "finnhub_mcap_usd_m": 887900.0,
+      "broker_b": "JPM"
+    },
+    {
+      "rank": 15,
+      "symbol": "AMD",
+      "name": "AMD",
+      "finnhub_mcap_usd_m": 867300.0,
+      "broker_b": "AMD"
+    },
+    {
+      "rank": 16,
+      "symbol": "V",
+      "name": "Visa",
+      "finnhub_mcap_usd_m": 756900.0,
+      "broker_b": "V"
+    },
+    {
+      "rank": 17,
+      "symbol": "XOM",
+      "name": "ExxonMobil",
+      "finnhub_mcap_usd_m": 753300.0,
+      "broker_b": "XOM"
+    },
+    {
+      "rank": 18,
+      "symbol": "ABBV",
+      "name": "AbbVie",
+      "finnhub_mcap_usd_m": 506700.0,
+      "broker_b": "ABBV"
+    },
+    {
+      "rank": 19,
+      "symbol": "INTC",
+      "name": "Intel",
+      "finnhub_mcap_usd_m": 478200.0,
+      "broker_b": "INTC"
+    },
+    {
+      "rank": 20,
+      "symbol": "PLTR",
+      "name": "Palantir",
+      "finnhub_mcap_usd_m": 477800.0,
+      "broker_b": "PLTR"
+    }
+  ],
+  "sources": {
+    "listing": "Finnhub /v3/stock-screener 市值排名（status=ACTIVE），2026-10-27",
+    "rank": "按流通市值降序，取前 20 只美股大盘股",
+    "check": "全部 20 只标的均有 Finnhub company-news 与 Yahoo 日线行情"
+  },
+  "trading_profile": {
+    "venue": "券商券源（纽约时段）",
+    "note": "股票按整股交易；技能展示用纸面撮合，无需实盘账户"
+  }
+}
