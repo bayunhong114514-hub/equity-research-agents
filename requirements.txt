@@ -1,0 +1,3 @@
+# The debate core (agents.py, ds_client.py, market_session.py) uses only the
+# Python 3.11+ standard library. Exchange/data adapters historically used:
+ccxt>=4.0
